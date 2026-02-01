@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接客の極意｜porc</title>
+  <style>
+    :root {
+      --bg: #fefefe;
+      --ink: #333;
+      --muted: #888;
+      --line: #e8e8e8;
+      --soft: #fafafa;
+      
+      /* 可愛い色パレット */
+      --pink: #e891a8;
+      --pink-light: #fdf2f5;
+      --blue: #7eb8da;
+      --blue-light: #f0f7fb;
+      --lavender: #b8a9c9;
+      --lavender-light: #f5f3f8;
+      --mint: #8ecfc0;
+      --mint-light: #f0faf7;
+      --peach: #f5c6aa;
+      --peach-light: #fef8f4;
+      --yellow: #f5d76e;
+      --yellow-light: #fffbeb;
+    }
+    
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.75;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff 0%, #fdf8fa 100%);
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* ヘッダー */
+    header {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%);
+      color: white;
+      padding: 22px 20px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(232, 145, 168, 0.25);
+    }
+    
+    h1 {
+      font-size: 21px;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+    
+    .meta {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    /* 目次 */
+    nav {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    
+    nav .ttl {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--pink);
+    }
+    
+    nav a {
+      display: inline-block;
+      margin: 5px 8px 5px 0;
+      padding: 5px 12px;
+      background: var(--pink-light);
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    
+    nav a:hover {
+      background: var(--pink);
+      color: white;
+    }
+    
+    /* セクション */
+    section {
+      margin: 20px 0;
+    }
+    
+    h2 {
+      font-size: 17px;
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--blue-light) 0%, white 100%);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+    }
+    
+    h3 {
+      font-size: 15px;
+      margin: 14px 0 8px;
+      color: var(--lavender);
+    }
+    
+    .box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    
+    /* 質問ボックス */
+    .q {
+      margin: 10px 0;
+      padding: 12px 14px;
+      background: var(--lavender-light);
+      border-left: 4px solid var(--lavender);
+      border-radius: 0 10px 10px 0;
+    }
+    
+    .q b {
+      display: block;
+      margin-bottom: 4px;
+      color: #6b5b7a;
+    }
+    
+    ul {
+      margin: 8px 0 0 18px;
+    }
+    
+    li {
+      margin: 6px 0;
+    }
+    
+    /* グリッド */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    
+    @media (min-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    
+    .hr {
+      height: 1px;
+      background: var(--line);
+      margin: 18px 0;
+    }
+    
+    /* ステップカード */
+    .step {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--lavender) 100%);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .step h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      color: #c77d93;
+      background: var(--pink-light);
+      border: 1px solid var(--pink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-left: 6px;
+    }
+    
+    .step-content h5 {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      font-weight: 600;
+    }
+    
+    .step-content ul {
+      margin: 0;
+      padding-left: 1.2em;
+      font-size: 14px;
+    }
+    
+    .step-content li {
+      margin: 4px 0;
+    }
+    
+    /* 求めること・NGボックス */
+    .do-box {
+      background: var(--mint-light);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    
+    .do-box b {
+      color: #4a9e8c;
+    }
+    
+    .ng-box {
+      background: var(--peach-light);
+      border-left: 3px solid var(--peach);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    
+    .ng-box b {
+      color: #c48a6a;
+    }
+    
+    /* 7大用語 */
+    .phrase {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      padding: 10px 12px;
+      background: var(--blue-light);
+      border-radius: 10px;
+    }
+    
+    .num {
+      min-width: 26px;
+      height: 26px;
+      background: var(--blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    
+    /* 心構え3つ */
+    .mindset-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    
+    .mindset-item {
+      background: linear-gradient(135deg, var(--pink-light) 0%, var(--lavender-light) 100%);
+      border: 1px solid #e8d8e8;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    
+    .mindset-item .num-big {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    
+    .mindset-item .text {
+      font-weight: 600;
+      font-size: 14px;
+      color: #5a4a6a;
+    }
+    
+    /* NGリスト */
+    .ng-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .ng-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+    
+    .ng-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .ng-icon {
+      color: #c48a6a;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--peach-light);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    
+    /* 意識セクション */
+    .awareness-item {
+      margin: 12px 0;
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    
+    .awareness-item h4 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .awareness-item h4::before {
+      content: "◆";
+      font-size: 10px;
+      color: var(--pink);
+    }
+    
+    .awareness-item ul {
+      margin: 0;
+      padding-left: 1.2em;
+      font-size: 14px;
+    }
+    
+    .awareness-item li {
+      margin: 5px 0;
+    }
+    
+    /* 重要ボックス */
+    .important-box {
+      background: var(--yellow-light);
+      border: 1px solid #f0d860;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    
+    .important-box p {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+    
+    .important-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 26px;
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    
+    <header>
+      <h1>接客の極意（新人向け）</h1>
+      <div class="meta">焼とりporc｜永久保存用ページ</div>
+    </header>
+
+    <nav>
+      <div class="ttl">目次</div>
+      <a href="#start">まず考えてみよう</a>
+      <a href="#mindset">接客の心構え</a>
+      <a href="#three">最低限守るべき3つ</a>
+      <a href="#ng">お客様がされて嫌なこと</a>
+      <a href="#phrases">接客7大用語</a>
+      <a href="#hall">ホール業務8ステップ</a>
+      <a href="#why">なぜ接客が重要か</a>
+      <a href="#awareness">意識してほしいこと</a>
+    </nav>
+
+    <!-- まず考えてみよう -->
+    <section id="start">
+      <h2>まず、接客について考えてみよう</h2>
+      <div class="box">
+        <div class="q"><b>Q：接客とはなんでしょう？</b><span class="note">「何をすると接客と言えるか」自分の言葉で考える。</span></div>
+        <div class="q"><b>Q：今、自分は接客できていますか？</b><span class="note">できている／できていない、ではなく「どの場面が弱いか」まで。</span></div>
+        <div class="q"><b>Q：今の接客は何点ですか？</b><span class="note">点数を付けると改善点が見える。</span></div>
+        <div class="q"><b>Q：どういう気持ちで接客していますか？</b><span class="note">"作業"になっていないか確認する。</span></div>
+      </div>
+    </section>
+
+    <!-- 接客の心構え -->
+    <section id="mindset">
+      <h2>接客の心構え</h2>
+      <div class="box">
+        <div class="important-box">
+          <p><b>接客の基本は「お客さまに喜んでもらうこと」</b>です。そのためには、<b>常にお客さまの立場</b>になって考えることが大切です。</p>
+          <p>お店が忙しくて余裕がなくなることがあっても、<b>それはお客さまにとって関係のないこと</b>です。数ある店の中からこの店を選んでくれています。</p>
+          <p>どんな状況であっても、お客様との出会いを<b>一期一会</b>として大事にする心構えを持ちましょう。</p>
+        </div>
+        <div class="q"><b>Q：お客様の立場になって考えるとは？</b><span class="note">「自分がお金を払う側だったらどう感じるか」まで落とし込む。</span></div>
+      </div>
+    </section>
+
+    <!-- 最低限守るべき3つ -->
+    <section id="three">
+      <h2>最低限守るべき接客の3つの心構え</h2>
+      <div class="box">
+        <div class="mindset-list">
+          <div class="mindset-item">
+            <span class="num-big">1</span>
+            <span class="text">笑顔で明るく</span>
+          </div>
+          <div class="mindset-item">
+            <span class="num-big">2</span>
+            <span class="text">はっきりと気持ちの良い声</span>
+          </div>
+          <div class="mindset-item">
+            <span class="num-big">3</span>
+            <span class="text">丁寧な対応</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お客様がされて嫌なこと -->
+    <section id="ng">
+      <h2>お客様がされて嫌なこと</h2>
+      <div class="box">
+        <ul class="ng-list">
+          <li><span class="ng-icon">✕</span>不潔な服装</li>
+          <li><span class="ng-icon">✕</span>声がぼそぼそ小さい／笑顔がない</li>
+          <li><span class="ng-icon">✕</span>お客様が言われた言葉を訂正する</li>
+          <li><span class="ng-icon">✕</span>従業員同士のおしゃべり</li>
+          <li><span class="ng-icon">✕</span>柱や壁にもたれかかる</li>
+          <li><span class="ng-icon">✕</span>「できません」「わかりません」が多い</li>
+          <li><span class="ng-icon">✕</span>腕組みする／髪を触る</li>
+          <li><span class="ng-icon">✕</span>お見送りせず片付けをする／席を立ったらすぐ片付ける</li>
+        </ul>
+        <p class="note" style="margin-top: 12px;">※ "やっていないつもり" でも、お客様からは見えています。</p>
+      </div>
+    </section>
+
+    <!-- 接客7大用語 -->
+    <section id="phrases">
+      <h2>接客 7大用語</h2>
+      <div class="box">
+        <div class="phrase"><div class="num">1</div><div>いらっしゃいませ</div></div>
+        <div class="phrase"><div class="num">2</div><div>かしこまりました</div></div>
+        <div class="phrase"><div class="num">3</div><div>少々お待ちください</div></div>
+        <div class="phrase"><div class="num">4</div><div>お待たせいたしました</div></div>
+        <div class="phrase"><div class="num">5</div><div>申し訳ございません</div></div>
+        <div class="phrase"><div class="num">6</div><div>恐れ入ります</div></div>
+        <div class="phrase"><div class="num">7</div><div>ありがとうございました。またご利用くださいませ</div></div>
+      </div>
+    </section>
+
+    <!-- ホール業務8ステップ -->
+    <section id="hall">
+      <h2>ホール業務 基本（8ステップ）</h2>
+      <div class="grid">
+        
+        <!-- ステップ1 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">①</div>
+            <h4>お出迎え <span class="tag">入口が最重要</span></h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>「いらっしゃいませ、何名様でしょうか？ご予約いただいてますでしょうか？」</li>
+              <li>予約で席が分かる：「ご予約ありがとうございます。お席にご案内いたします」</li>
+              <li>予約で席が不明：「お席を確認いたしますのでこちらで少々お待ちください」</li>
+              <li>新規で席が空いている：「お席空いておりますのでご案内いたします」</li>
+              <li>空いていない：「申し訳ございません。ただ今満席で、◯時からでしたらご案内できます」</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>ウェルカム感／入口を見逃さない／笑顔で対応</div>
+            <div class="ng-box"><b>NG：</b>気づかない／だるそう／笑顔なし／「お好きな席どうぞ」</div>
+          </div>
+        </div>
+
+        <!-- ステップ2 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">②</div>
+            <h4>ご案内・席割り</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>お席までご案内し「こちらのお席でお願いします」</li>
+              <li>荷物置き・ハンガー位置を案内</li>
+              <li>「おしぼりお持ちいたしますので少々お待ちください」</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>人数・配置を考えスムーズに案内／毎回社員に確認せずベスト案内</div>
+            <div class="ng-box"><b>NG：</b>案内まで待たせすぎ／「どこでもどうぞ」など適当案内</div>
+          </div>
+        </div>
+
+        <!-- ステップ3 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">③</div>
+            <h4>ファーストサービス</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>おしぼりを上座から（男女なら女性から）両手で渡す</li>
+              <li>「当店ご来店初めてでしょうか？」でリピーター確認</li>
+              <li>メニュー説明（各店オペレーションに準ずる）</li>
+              <li>混雑時：2時間制の案内</li>
+              <li>「またお決まりのころにお伺いします」or 決まっていそうなら伺う</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>気の利いた声掛け（雨・暑さ等）／お客様のペースに合わせる</div>
+            <div class="ng-box"><b>NG：</b>「決まったら呼んでください」だけ／案内して放置</div>
+          </div>
+        </div>
+
+        <!-- ステップ4 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">④</div>
+            <h4>オーダー</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>注文を間違えずに通す</li>
+              <li>ファーストオーダーを大切にする</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>おすすめでもう一品／焼きもの中心なら時間がかかる説明＋スピードメニュー提案</div>
+            <div class="ng-box"><b>NG：</b>ファーストオーダーを忘れる</div>
+          </div>
+        </div>
+
+        <!-- ステップ5 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">⑤</div>
+            <h4>商品提供</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>温かい／冷たいうちに提供</li>
+              <li>取り皿・れんげ等、必要な物も持っていく</li>
+              <li>正しい向き・持ち方で提供</li>
+              <li>商品名を正しく言う</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>熱い物は注意喚起／簡単な説明／残りは小皿に盛り直しなど</div>
+            <div class="ng-box"><b>NG：</b>出すだけで終わる／不快な出し方・持ち方</div>
+          </div>
+        </div>
+
+        <!-- ステップ6 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">⑥</div>
+            <h4>中間サービス</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>バッシング</li>
+              <li>グラスが空ならお代わり確認（しつこくならない）</li>
+              <li>お客様の目線に気を配る</li>
+              <li>メニューを見ていたら声掛け</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>呼ばれる前に行動／トイレ・喫煙案内／注文が無ければ水・お茶を提案</div>
+            <div class="ng-box"><b>NG：</b>呼ばれるのを待つ／お客様の前からいなくなる／おしゃべりで気づかない</div>
+          </div>
+        </div>
+
+        <!-- ステップ7 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">⑦</div>
+            <h4>会計</h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>会計と言われたら伝票を持つ</li>
+              <li>カード・現金を預かる際、領収書の要否確認</li>
+              <li>おつりを間違えない</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>金額を知られたくないケースもある（見せない・言わない）</div>
+            <div class="ng-box"><b>NG：</b>おつり間違い／卓番間違いで会計</div>
+          </div>
+        </div>
+
+        <!-- ステップ8 -->
+        <div class="step">
+          <div class="step-header">
+            <div class="step-num">⑧</div>
+            <h4>お見送り <span class="tag">最後が記憶に残る</span></h4>
+          </div>
+          <div class="step-content">
+            <h5>基本</h5>
+            <ul>
+              <li>「◯卓様お帰りです」と全員にわかる声掛け</li>
+              <li>見送りする／手を止めてお客様を見て「ありがとうございました」</li>
+              <li>バッシングはお客様が店外に出た後</li>
+            </ul>
+            <div class="do-box"><b>求めること：</b>見えなくなるまで離れない／一声（寒い中〜等）</div>
+            <div class="ng-box"><b>NG：</b>帰りに気づかない／すぐ片付け／目を合わせずに礼</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- なぜ接客が重要か -->
+    <section id="why">
+      <h2>お客様対応・接客の大切さ</h2>
+      <div class="box">
+        <div class="important-box">
+          <p>デフォルト業務だけしていても、お客様の満足度は上がりません。お客様は期待を持って入店しています。料理だけでなく、<b>接客も同じくらい大切</b>です。</p>
+        </div>
+        <div class="q"><b>Q：料理はおいしかったけど、店員の対応が悪かったらまた行きたいと思いますか？</b></div>
+
+        <div class="hr"></div>
+
+        <h3>なぜ接客をしてほしいか</h3>
+        <p>目的は「いいお店だな」「また来たい」と思ってもらい<b>リピーター</b>になってもらうことです。リピーターが増えないと売上は保てないし、上がりません。</p>
+        <div class="q"><b>Q：なぜリピーターが必要か？</b><span class="note">売上が上がらないと、給与・シフトにも影響が出る。</span></div>
+      </div>
+    </section>
+
+    <!-- 意識してほしいこと -->
+    <section id="awareness">
+      <h2>接客で意識してほしいこと（最低限）</h2>
+      <div class="box">
+        
+        <div class="awareness-item">
+          <h4>入口・最初の対応を意識する</h4>
+          <ul>
+            <li>入店した瞬間の第一印象で店の良し悪しが決まる</li>
+            <li>最初の印象が悪いと小さなミスでもクレームになりやすい</li>
+            <li>逆に印象が良いと大きなミスでも許される場合がある</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>お客様目線で考える</h4>
+          <ul>
+            <li>「来店→案内→説明→ドリンク→料理→会計」だけで終わっていないか</li>
+            <li>お客様が今、何を求めているかを常に考える</li>
+            <li>痒いところに手が届く接客＝プロの接客</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>お客様に背を向けない</h4>
+          <ul>
+            <li>対応は素早く</li>
+            <li>作業中も半身で客席を見て状況を把握する</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>待機中は笑顔／呼ばれたら元気よく</h4>
+          <ul>
+            <li>疲れた顔・気の抜けた顔はしない</li>
+            <li>呼ばれたら「はい！お伺いします（いたします）！」</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>お客様に見られている意識（プロ意識）</h4>
+          <ul>
+            <li>出し方・作り方・受け答えは常に見られている</li>
+            <li>おどおどすると「この店大丈夫かな？」と思われる</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>「少々お待ちください」の使い方</h4>
+          <ul>
+            <li><b>手が回らない時の言い訳として使わない</b></li>
+            <li>使うなら「料理をご用意しますので少々お待ちください」等の正しい場面</li>
+            <li>手が回らない時は「すぐお伺いします」が好ましい</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>呼ばれてから行動しない（待たない）</h4>
+          <ul>
+            <li>呼ばれそうな卓には先に声掛け</li>
+            <li>目配り・気配り</li>
+          </ul>
+        </div>
+
+        <div class="awareness-item">
+          <h4>従業員同士のおしゃべりに注意</h4>
+          <ul>
+            <li>お客様にはよく聞こえている</li>
+            <li>呼んでも気づかない／真顔対応は最悪</li>
+            <li>話すなら小声＋客席を見ながら</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      このページは新人向けの「接客のベース」を統一するための資料です。<br>
+      最終更新：2025-12-19｜焼とりporc
+    </footer>
+
+  </div>
+</body>
+</html>
